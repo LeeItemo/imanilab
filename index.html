@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Imani Laboratories offers patient-focused laboratory and diagnostic services in Ruai and Joska, Kenya.">
+  <title>Imani Laboratories | Care with clarity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243a;
+      --muted: #596579;
+      --paper: #ffffff;
+      --white: #fff;
+      --green: #173b63;
+      --green-dark: #102945;
+      --mint: #f3f5f8;
+      --lime: #c23a4a;
+      --coral: #b83243;
+      --line: #d9e0e8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 2px; background: var(--coral); content: ""; }
+    .site-header { position: relative; z-index: 3; border-bottom: 1px solid rgba(23, 36, 58, .12); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-logo { width: 52px; height: 52px; flex: 0 0 auto; object-fit: contain; }
+    .brand-name { font-family: var(--display); font-size: 16px; font-weight: 800; line-height: 1.15; }
+    .brand-name span { display: block; margin-top: 4px; color: var(--muted); font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { color: #38475d; font-size: 14px; font-weight: 600; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta, .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 0; border-radius: 3px; background: var(--green); color: var(--white); font-size: 14px; font-weight: 700; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+    .nav-cta:hover, .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .nav-call { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid var(--green); border-radius: 3px; color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .nav-call svg { width: 17px; height: 17px; }
+    .nav-call:hover { background: var(--mint); }
+    .button svg { width: 16px; height: 16px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; }
+    .hero { padding: 55px 0 60px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: clamp(40px, 7vw, 92px); }
+    .hero-copy { padding: 16px 0 24px; animation: rise .65s ease both; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 550px; margin-bottom: 22px; font-family: var(--display); font-size: clamp(42px, 5.3vw, 67px); font-weight: 600; letter-spacing: 0; line-height: 1.04; }
+    h1 em { color: var(--green); font-family: var(--serif); font-weight: 400; }
+    .hero-copy > p:not(.eyebrow) { max-width: 490px; margin-bottom: 28px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 14px; font-weight: 700; text-decoration: none; }
+    .text-link svg { width: 16px; height: 16px; transition: transform .2s ease; }
+    .text-link:hover svg { transform: translateX(3px); }
+    .hero-media { position: relative; min-height: 440px; animation: rise .75s .1s ease both; }
+    .hero-photo { position: absolute; inset: 0 28px 20px 0; overflow: hidden; border-radius: 2px 90px 2px 2px; background: #eef1f5; }
+    .hero-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
+    .photo-caption { position: absolute; right: 0; bottom: 0; width: min(290px, 72%); padding: 21px 24px; background: var(--lime); color: white; }
+    .photo-caption strong { display: block; font-family: var(--display); font-size: 15px; }
+    .photo-caption span { color: white; font-size: 12px; }
+    .hero-stamp { position: absolute; top: 26px; right: 0; width: 74px; height: 74px; overflow: hidden; border: 1px solid var(--paper); border-radius: 50%; background: white; }
+    .hero-stamp img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .trust-strip { background: var(--green-dark); color: white; }
+    .trust-items { min-height: 100px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 15px; color: #f3f5f8; font-size: 14px; font-weight: 600; }
+    .trust-item + .trust-item { border-left: 1px solid rgba(255,255,255,.2); }
+    .trust-item svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--lime); }
+    section { scroll-margin-top: 24px; }
+    .section-pad { padding: 94px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 42px; }
+    .section-heading h2, .about-copy h2, .covid-copy h2 { margin-bottom: 14px; font-family: var(--display); font-size: clamp(32px, 4vw, 46px); font-weight: 600; letter-spacing: 0; line-height: 1.14; }
+    .section-heading > p:last-child, .about-copy > p, .covid-copy > p { color: var(--muted); }
+    .services-section { background: #fff; }
+    .special-services { margin-bottom: 48px; }
+    .special-services h3 { margin-bottom: 20px; font-family: var(--display); font-size: 22px; }
+    .special-services > h2 { max-width: 760px; margin: 0 0 34px; font-family: var(--display); font-size: clamp(32px, 4vw, 46px); line-height: 1.12; }
+    .special-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .special-service { min-height: 124px; padding: 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .special-service h4 { margin: 0 0 6px; color: var(--green-dark); font-family: var(--display); font-size: 15px; }
+    .special-service p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .casa-hero { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 42px; margin-bottom: 54px; padding: 28px; background: var(--mint); }
+    .casa-hero-media { min-height: 430px; overflow: hidden; background: #e8edf3; }
+    .casa-hero-media img { width: 100%; height: 100%; min-height: 430px; display: block; object-fit: cover; }
+    .casa-hero-copy h3 { margin: 0 0 14px; font-family: var(--display); font-size: clamp(28px, 3.2vw, 42px); line-height: 1.12; }
+    .casa-hero-copy h4 { margin: 0 0 16px; color: var(--green); font-family: var(--display); font-size: 15px; letter-spacing: .2px; }
+    .casa-hero-copy p { color: var(--muted); }
+    .casa-content-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .casa-card { padding: 28px; border: 1px solid var(--line); background: #fff; }
+    .casa-card h3 { margin: 0 0 16px; color: var(--green-dark); font-family: var(--display); font-size: 21px; }
+    .casa-card p { margin: 0 0 12px; color: var(--muted); }
+    .casa-card ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .casa-card li { margin: 7px 0; }
+    .casa-card li::marker { color: var(--coral); }
+    .casa-important { padding: 14px 16px; border-left: 4px solid var(--coral); background: #faf4f5; }
+    .casa-wide { grid-column: 1 / -1; }
+    .casa-process { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .casa-step { padding: 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .casa-step span { display: block; margin-bottom: 8px; color: var(--coral); font-family: var(--serif); font-size: 14px; }
+    .casa-step h4 { margin: 0 0 6px; font-family: var(--display); font-size: 15px; }
+    .casa-step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .service-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    .service-toolbar label { position: relative; width: min(310px, 100%); }
+    .service-toolbar label svg { position: absolute; top: 50%; left: 13px; width: 17px; height: 17px; color: var(--muted); transform: translateY(-50%); }
+    .service-search { width: 100%; min-height: 44px; padding: 0 14px 0 40px; border: 1px solid var(--line); border-radius: 2px; outline: none; background: var(--paper); color: var(--ink); }
+    .service-search:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(23, 59, 99, .12); }
+    .service-count { margin: 0; color: var(--muted); font-size: 13px; }
+    .category-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 22px; }
+    .category-nav a { padding: 5px 0; border-bottom: 1px solid #cbd3de; color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .category-nav a:hover { border-color: var(--coral); color: var(--green-dark); }
+    .service-category { display: grid; grid-template-columns: minmax(190px, .34fr) minmax(0, 1fr); gap: 30px; padding: 26px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+    .category-overview { align-content: start; }
+    .category-image { width: 100%; height: 160px; display: block; margin-bottom: 16px; object-fit: cover; background: var(--mint); }
+    .category-letter { display: block; margin-bottom: 6px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .category-overview h3 { margin: 0; font-family: var(--display); font-size: 21px; font-weight: 700; line-height: 1.25; }
+    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .service { min-height: 155px; padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease; }
+    .service:hover { background: #f7f8fa; }
+    .service-number { display: block; margin-bottom: 14px; color: #758196; font-family: var(--serif); font-size: 14px; }
+    .service h3 { margin-bottom: 8px; font-family: var(--display); font-size: 17px; font-weight: 700; }
+    .service p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .category-description { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .department-service { min-height: 0; }
+    .department-service { grid-column: 1 / -1; }
+    .department-service summary { cursor: pointer; color: var(--green); font-size: 14px; font-weight: 700; list-style: none; }
+    .department-service summary::-webkit-details-marker { display: none; }
+    .department-service summary::after { content: "+"; float: right; font-size: 18px; line-height: 1; }
+    .department-service details[open] summary::after { content: "−"; }
+    .department-service details ul { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .department-service details p { margin-top: 12px; }
+    .no-results { padding: 22px 0; color: var(--muted); }
+    .about-section { padding: 92px 0; background: var(--mint); }
+    .about-grid { display: grid; grid-template-columns: .92fr 1.08fr; align-items: start; gap: 86px; }
+    .about-copy { position: sticky; top: 32px; }
+    .about-copy h2 { max-width: 440px; }
+    .about-copy > p { max-width: 420px; }
+    .values-list { border-top: 1px solid #d9e0e8; }
+    .value { display: grid; grid-template-columns: 43px 1fr; gap: 15px; padding: 21px 0; border-bottom: 1px solid #d9e0e8; }
+    .value-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 50%; background: white; color: var(--green); }
+    .value-icon svg { width: 18px; height: 18px; }
+    .value h3 { margin-bottom: 4px; font-family: var(--display); font-size: 16px; }
+    .value p { margin: 0; color: var(--muted); font-size: 14px; }
+    .value p + p { margin-top: 8px; }
+    .covid-section { padding: 72px 0; background: var(--green); color: white; }
+    .covid-grid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 48px; }
+    .covid-copy .eyebrow { color: var(--lime); }
+    .covid-copy h2 { max-width: 600px; margin-bottom: 11px; }
+    .covid-copy > p { max-width: 650px; margin: 0; color: #e2e8f0; }
+    .covid-section .button { background: var(--lime); color: var(--green-dark); }
+    .covid-section .button:hover { background: white; }
+    .locations-section { background: var(--paper); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
+    .location { padding: 30px 34px 30px 0; }
+    .location + .location { padding-left: 34px; border-left: 1px solid var(--line); }
+    .location-tag { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 16px; color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+    .location-tag svg { width: 15px; height: 15px; }
+    .location h3 { margin-bottom: 8px; font-family: var(--display); font-size: 25px; }
+    .location p { max-width: 390px; margin-bottom: 16px; color: var(--muted); font-size: 14px; }
+    .location .text-link { font-size: 13px; }
+    .privacy-section { padding: 28px 0 34px; border-top: 1px solid var(--line); background: #f4f6f9; }
+    .privacy-row { display: grid; grid-template-columns: 190px 1fr; gap: 30px; }
+    .privacy-row h2 { margin: 0; font-family: var(--display); font-size: 17px; }
+    .privacy-row p { margin: 0; color: var(--muted); font-size: 13px; }
+    .visit-section { background: white; }
+    .visit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .visit-item { padding-top: 17px; border-top: 2px solid var(--green); }
+    .visit-item h3 { margin-bottom: 7px; font-family: var(--display); font-size: 16px; }
+    .visit-item p { margin: 0; color: var(--muted); font-size: 14px; }
+    .visit-call { margin: 26px 0 0; }
+    .site-footer { padding: 26px 0; background: var(--green-dark); color: #edf1f7; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { display: inline-flex; align-items: center; }
+    .footer-brand img { width: 62px; height: 62px; display: block; object-fit: contain; border-radius: 50%; }
+    .footer-row p { margin: 0; color: #c1ccda; font-size: 12px; }
+    .footer-contact { display: flex; align-items: center; gap: 16px; }
+    .footer-contact a { color: #edf1f7; font-size: 12px; text-decoration: none; }
+    .footer-contact a:hover { color: var(--lime); }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: #edf1f7; font-size: 12px; text-decoration: none; }
+    .footer-links a:hover { color: var(--lime); }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media (max-width: 820px) {
+      .wrap { width: min(100% - 36px, 650px); }
+      .nav { min-height: 72px; }
+      .menu-toggle { display: grid; }
+      .nav-cta { display: none; }
+      .nav-call { min-height: 42px; padding-inline: 10px; font-size: 12px; }
+      .nav-links { position: absolute; top: 71px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .hero { padding-top: 34px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 27px; }
+      .hero-copy { padding-bottom: 0; }
+      .hero-media { min-height: 390px; }
+      .trust-items { min-height: 0; grid-template-columns: 1fr; padding: 8px 0; }
+      .trust-item { justify-content: flex-start; padding: 12px 8px; }
+      .trust-item + .trust-item { border-top: 1px solid rgba(255,255,255,.2); border-left: 0; }
+      .section-pad, .about-section { padding: 68px 0; }
+      .special-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .casa-hero { grid-template-columns: 1fr; }
+      .casa-process { grid-template-columns: repeat(2, 1fr); }
+      .casa-content-grid { grid-template-columns: 1fr; }
+      .casa-wide { grid-column: auto; }
+      .service-category { grid-template-columns: 1fr; gap: 18px; }
+      .category-overview { display: block; }
+      .category-image { height: 112px; margin: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 34px; }
+      .about-copy { position: static; }
+      .visit-grid { grid-template-columns: 1fr; gap: 20px; }
+      .covid-grid { grid-template-columns: 1fr; gap: 26px; }
+      .covid-grid > .button { justify-self: start; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 32px); }
+      h1 { font-size: 43px; }
+      .hero-copy > p:not(.eyebrow) { font-size: 16px; }
+      .hero-media { min-height: 315px; }
+      .hero-photo { inset: 0 17px 18px 0; border-top-right-radius: 58px; }
+      .photo-caption { width: min(245px, 76%); padding: 14px 16px; }
+      .hero-stamp { top: 16px; width: 58px; height: 58px; }
+      .trust-item { font-size: 13px; }
+      .section-heading { margin-bottom: 28px; }
+      .service-toolbar { align-items: flex-start; flex-direction: column; gap: 11px; }
+      .category-overview { grid-template-columns: 1fr; gap: 12px; }
+      .category-image { height: 150px; }
+      .special-service-grid { grid-template-columns: 1fr; }
+      .casa-hero { gap: 24px; padding: 18px; }
+      .casa-hero-media, .casa-hero-media img { min-height: 280px; }
+      .casa-process { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service { min-height: 0; padding: 20px; }
+      .service-number { margin-bottom: 8px; }
+      .location-grid { grid-template-columns: 1fr; }
+      .location { padding: 24px 0; }
+      .location + .location { padding-left: 0; border-top: 1px solid var(--line); border-left: 0; }
+      .privacy-row { grid-template-columns: 1fr; gap: 9px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Imani Laboratories home">
+        <img class="brand-logo" src="assets/imani-logo-new.jpg" alt="Imani Laboratory Services logo">
+        <span class="brand-name">Imani Laboratories<span>Care with clarity</span></span>
+      </a>
+      <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About us</a>
+        <a href="#services">Services</a>
+        <a href="#locations">Locations</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <a class="nav-call" href="tel:0705685242" aria-label="Call Imani Laboratories on 0705685242"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.2 3H5.5A2.5 2.5 0 0 0 3 5.5C3 14.6 10.4 22 19.5 22a2.5 2.5 0 0 0 2.5-2.5v-2.7l-5-1.1-1.4 2.1a13.8 13.8 0 0 1-8.4-8.4l2.1-1.4L8.2 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>0705685242</a>
+      <a class="nav-cta" href="#locations">Find a branch <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Welcome to Imani Laboratory Services<br><em>Excellence in Diagnostics</em></h1>
+          <p>Reliable Laboratory Testing. Better Health. Trusted Care.</p>
+          <div class="hero-actions">
+            <a class="button" href="#services">Explore our services <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="text-link" href="#about">Get to know us <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-media" aria-label="Laboratory professional examining samples">
+          <div class="hero-photo"><img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Laboratory professional working carefully with medical samples" fetchpriority="high"></div>
+          <div class="photo-caption"><strong>Here for your health journey</strong><span>Ruai · Joska</span></div>
+          <div class="hero-stamp"><img src="assets/imani-logo-new.jpg" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <p class="eyebrow">About Us</p>
+          <h2>Overview</h2>
+          <p>At Imani Laboratory Services, we are committed to providing accurate, reliable and timely laboratory diagnostic services to support patient care, disease prevention, diagnosis, treatment monitoring and overall wellbeing. Our laboratory offers a wide range of investigations using modern diagnostic equipment, qualified personnel and quality-conscious laboratory practices.</p>
+        </div>
+        <div class="values-list">
+          <article class="value"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/></svg></span><div><h3>Who We Are</h3><p>Imani Laboratory Services is a medical diagnostic laboratory dedicated to providing dependable, professional and quality-conscious laboratory services. We strive to support healthcare providers, individuals, families and communities through timely and accurate diagnostic testing.</p><p>Our laboratory is committed to maintaining professional standards, patient confidentiality, continuous improvement and responsible laboratory practices.</p></div></article>
+          <article class="value"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 7 3v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>Our Mission</h3><p>To provide accessible, accurate, reliable and quality laboratory diagnostic services that contribute to better healthcare outcomes.</p></div></article>
+          <article class="value"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><div><h3>Our Vision</h3><p>To become a trusted diagnostic laboratory recognized for quality, professionalism, innovation and patient-centred laboratory care.</p></div></article>
+          <article class="value"><span class="value-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="1" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><h3>Our Core Values</h3><p><strong>Accuracy:</strong> We strive for reliable and precise laboratory results.<br><strong>Integrity:</strong> We uphold honesty and professional ethics.<br><strong>Confidentiality:</strong> We protect patient information and results.<br><strong>Professionalism:</strong> We serve with competence, respect and responsibility.<br><strong>Quality:</strong> We continuously strive to improve our diagnostic processes.<br><strong>Compassion:</strong> We recognize the importance of treating every patient with dignity and care.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="Our approach">
+      <div class="wrap trust-items">
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 7 3v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Quality-minded practice</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Respectful, patient-first care</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-4.4 7-11V5l-7-2-7 2v5c0 6.6 7 11 7 11Z" stroke="currentColor" stroke-width="1.7"/><path d="M9 12h6m-3-3v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Privacy and dignity</div>
+      </div>
+    </div>
+
+    <section class="services-section section-pad" id="services">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">What we do</p>
+          <h2>Services for different stages of care.</h2>
+          <p>Explore our service areas below. For test availability, preparation instructions, or advice on the right service for you, please speak with your preferred branch.</p>
+        </div>
+        <section class="special-services" aria-labelledby="special-services-title">
+          <p class="eyebrow">Specialised Male Fertility Testing</p>
+          <h2 id="special-services-title">Understanding Male Fertility Through Advanced Laboratory Technology</h2>
+
+          <div class="casa-hero">
+            <div class="casa-hero-media"><img src="https://images.openai.com/static-rsc-4/-l4xERMsPSj-klj5xZQuNWgFTF3f-xKbKpLbHxVKMs9XMery7wJXgJczQ8AC1IozWkVg_B-Cxv3o2oFcSv5g2SA1iDhe23pOY38Z0-EuedwpoeJSnP5rtpdTj5eYsgs8RMeNgHjMMYaZRqdajB8Tua2eA47thjo4v9JZRSo43Cx37CQTj0xK-sDUWlAyeWp3?purpose=fullsize" alt="Computer-Assisted Sperm Analysis laboratory technology"></div>
+            <div class="casa-hero-copy">
+              <h3>Computer-Assisted Sperm Analysis (CASA)</h3>
+              <h4>Objective, accurate and efficient semen assessment</h4>
+              <p>At Imani Laboratory Services, CASA is an advanced laboratory technique designed to assess semen quality and evaluate important parameters associated with male reproductive health.</p>
+              <p>CASA uses specialised computer-based technology combined with microscopic imaging to analyse sperm cells objectively, accurately and efficiently. It helps assess sperm concentration, motility, movement patterns and other important characteristics that contribute to male fertility evaluation.</p>
+              <p>Our goal is to provide reliable laboratory results that support informed clinical decisions and fertility assessment.</p>
+            </div>
+          </div>
+
+          <div class="casa-content-grid">
+            <article class="casa-card">
+              <h3>What Does CASA Analyse?</h3>
+              <p>The CASA system provides computer-assisted assessment of semen parameters, including:</p>
+              <ul>
+                <li><strong>Sperm concentration:</strong> Measures the number of sperm cells per millilitre of semen.</li>
+                <li><strong>Sperm motility:</strong> Evaluates the percentage of sperm cells that are moving.</li>
+                <li><strong>Progressive motility:</strong> Assesses sperm cells that move forward effectively.</li>
+                <li><strong>Non-progressive motility:</strong> Identifies sperm cells that move without effective forward progress.</li>
+                <li><strong>Immotile sperm:</strong> Determines the percentage of sperm cells that are not moving.</li>
+                <li><strong>Sperm movement patterns:</strong> Evaluates velocity and trajectory.</li>
+                <li><strong>Sperm morphology:</strong> Assesses sperm shape and structure when included in the validated examination protocol.</li>
+              </ul>
+              <p>Other parameters, such as semen volume, liquefaction, viscosity and pH, may also be assessed as part of a complete semen analysis.</p>
+            </article>
+
+            <article class="casa-card">
+              <h3>Why Is CASA Important?</h3>
+              <p>Semen analysis is an important first-line investigation in the assessment of male reproductive health.</p>
+              <ul>
+                <li>Evaluate sperm quality and movement.</li>
+                <li>Identify abnormalities in sperm concentration and motility.</li>
+                <li>Support investigations into male-factor infertility.</li>
+                <li>Provide objective measurements of sperm movement.</li>
+                <li>Assist clinicians in planning fertility investigations and management.</li>
+                <li>Monitor semen parameters when repeat testing is clinically indicated.</li>
+              </ul>
+              <p class="casa-important"><strong>Important:</strong> CASA is a laboratory investigation, not a standalone fertility diagnosis. Results must be interpreted alongside clinical history and other relevant investigations.</p>
+            </article>
+
+            <article class="casa-card">
+              <h3>Who Should Consider CASA Testing?</h3>
+              <ul>
+                <li>Men experiencing difficulty achieving pregnancy with their partners.</li>
+                <li>Couples undergoing fertility investigations.</li>
+                <li>Men with a history of reproductive health concerns.</li>
+                <li>Men seeking assessment before or after certain fertility-related treatments.</li>
+                <li>Men referred by a clinician for semen quality evaluation.</li>
+                <li>Men who want to understand their reproductive health.</li>
+              </ul>
+            </article>
+
+            <article class="casa-card">
+              <h3>How Should You Prepare?</h3>
+              <p>For reliable results, clients are advised to:</p>
+              <ul>
+                <li>Maintain sexual abstinence for 2–7 days before collection, following laboratory instructions.</li>
+                <li>Collect the entire ejaculate into the provided sterile container.</li>
+                <li>Avoid ordinary lubricants or saliva during collection.</li>
+                <li>Inform laboratory personnel if any part of the specimen is lost.</li>
+                <li>Follow collection and delivery instructions if collecting outside the laboratory.</li>
+              </ul>
+            </article>
+
+            <article class="casa-card casa-wide">
+              <h3>How Is the Test Performed?</h3>
+              <div class="casa-process">
+                <div class="casa-step"><h4>Sample collection</h4><p>The client provides a semen sample in a sterile, appropriate specimen container.</p></div>
+                <div class="casa-step"><h4>Sample preparation</h4><p>The specimen is allowed to liquefy under controlled laboratory conditions.</p></div>
+                <div class="casa-step"><h4>Microscopic examination</h4><p>The sample is prepared and examined using the CASA system.</p></div>
+                <div class="casa-step"><h4>Computer-assisted analysis</h4><p>The analyser captures sperm movement and evaluates measurable parameters.</p></div>
+                <div class="casa-step"><h4>Results interpretation</h4><p>The findings are reviewed and reported by qualified laboratory personnel.</p></div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <div class="service-toolbar">
+          <label>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input class="service-search" type="search" placeholder="Search departments or tests" aria-label="Search departments or tests">
+          </label>
+          <p class="service-count" aria-live="polite">10 departments · 9 highlights</p>
+        </div>
+        <nav class="category-nav" aria-label="Service categories">
+          <a href="#haematology">Haematology</a>
+          <a href="#clinical-chemistry">Clinical Chemistry</a>
+          <a href="#immunology">Immunology &amp; Serology</a>
+          <a href="#microbiology">Microbiology</a>
+          <a href="#parasitology">Parasitology</a>
+          <a href="#urinalysis">Urinalysis</a>
+          <a href="#fertility">Fertility &amp; Reproductive Health</a>
+          <a href="#molecular">Molecular Diagnostics</a>
+          <a href="#cytology">Cytology &amp; Cervical Screening</a>
+          <a href="#point-of-care">Point-of-Care &amp; Rapid Testing</a>
+        </nav>
+        <section class="service-category" id="haematology" aria-labelledby="haematology-title">
+          <div class="category-overview"><span class="category-letter">01 · Blood</span><h3 id="haematology-title">Haematology Department</h3><p class="category-description">Study of blood and blood-related disorders</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">01</span><details><summary>View investigations offered</summary><p>Our Haematology Department investigates blood disorders and conditions affecting blood cells. We help in the diagnosis, screening and monitoring of anaemia, infections, bleeding disorders and other haematological conditions.</p><ul><li>Complete Blood Count (CBC)</li><li>Haemoglobin (Hb)</li><li>ESR</li><li>Blood Grouping and Rh typing</li><li>Peripheral Blood Film</li><li>Sickling Test</li><li>Coagulation tests, where available</li></ul></details></article></div>
+        </section>
+        <section class="service-category" id="clinical-chemistry" aria-labelledby="clinical-chemistry-title">
+          <div class="category-overview"><span class="category-letter">02 · Biochemistry</span><h3 id="clinical-chemistry-title">Clinical Chemistry / Biochemistry Department</h3><p class="category-description">Assessing organ function and metabolic health</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">02</span><details><summary>View investigations offered</summary><p>Our Clinical Chemistry Department performs investigations that assess the functioning of vital organs, metabolic processes and overall body health. These tests assist healthcare providers in the diagnosis and monitoring of various medical conditions.</p><ul><li>Liver Function Tests (LFTs)</li><li>Kidney Function Tests (KFTs)</li><li>Lipid Profile</li><li>Blood Glucose</li><li>HbA1c</li><li>Electrolytes</li><li>Uric Acid</li><li>Calcium and other selected biochemical tests</li></ul></details></article></div>
+        </section>
+        <section class="service-category" id="immunology" aria-labelledby="immunology-title">
+          <div class="category-overview"><span class="category-letter">03 · Immunity</span><h3 id="immunology-title">Immunology &amp; Serology Department</h3><p class="category-description">Detecting immune responses, infections and disease markers</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">03</span><details><summary>View investigations offered</summary><p>Our Immunology and Serology Department provides investigations used in detecting infections, autoimmune conditions, hormonal imbalances and selected disease markers. These investigations support early diagnosis, clinical assessment and treatment monitoring.</p><ul><li>HIV testing</li><li>Hepatitis B (HBsAg)</li><li>Hepatitis C (HCV)</li><li>Syphilis (VDRL/RPR)</li><li>Rheumatoid Factor (RF)</li><li>Anti-CCP</li><li>ANA</li><li>ENA Profile</li><li>CRP</li><li>ASO Titre</li><li>Thyroid Profile (TSH, FT3, FT4)</li><li>Tumour markers, including PSA, CA 125 and CA 15-3</li></ul></details></article></div>
+        </section>
+        <section class="service-category" id="microbiology" aria-labelledby="microbiology-title">
+          <div class="category-overview"><span class="category-letter">04 · Microorganisms</span><h3 id="microbiology-title">Microbiology Department</h3><p class="category-description">Identifying microorganisms responsible for infections</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">04</span><details><summary>View investigations offered</summary><p>Our Microbiology Department focuses on the detection and identification of microorganisms that cause infections. We support healthcare providers in identifying infectious agents and, where available, determining antimicrobial susceptibility to guide appropriate treatment.</p><ul><li>Urine Culture and Sensitivity</li><li>Stool Culture</li><li>Wound Swab Culture</li><li>High Vaginal Swab</li><li>Urethral Swab</li><li>Sputum Culture</li><li>Other bacteriological investigations</li></ul></details></article></div>
+        </section>
+        <section class="service-category" id="parasitology" aria-labelledby="parasitology-title">
+          <div class="category-overview"><span class="category-letter">05 · Parasites</span><h3 id="parasitology-title">Parasitology Department</h3><p class="category-description">Detection of parasitic infections</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">05</span><details><summary>View investigations offered</summary><p>Our Parasitology Department examines clinical specimens for parasites that may affect human health. These investigations assist in diagnosing parasitic infections and guiding appropriate medical management.</p><ul><li>Stool Microscopy</li><li>Malaria Microscopy</li><li>Urine Microscopy for selected parasites</li><li>Ova and Parasite Examination</li><li>Trichomonas vaginalis testing</li><li>Other parasitological investigations</li></ul></details></article></div>
+        </section>
+        <section class="service-category" id="urinalysis" aria-labelledby="urinalysis-title">
+          <div class="category-overview"><span class="category-letter">06 · Urinary</span><h3 id="urinalysis-title">Urinalysis Department</h3><p class="category-description">Evaluation of urinary and kidney health</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">06</span><details><summary>View investigations offered</summary><p>We perform routine and specialized urine investigations to assess kidney function, urinary tract infections, metabolic conditions and other health abnormalities. Urinalysis provides valuable information for screening, diagnosis and follow-up of various conditions.</p><ul><li>Routine Urinalysis</li><li>Urine Microscopy</li><li>Urine Pregnancy Test</li><li>Urine Culture and Sensitivity</li><li>Urine Protein</li><li>Other urine investigations</li></ul></details></article></div>
+        </section>
+        <section class="service-category" id="fertility" aria-labelledby="fertility-title">
+          <div class="category-overview"><span class="category-letter">07 · Reproductive Health</span><h3 id="fertility-title">Fertility &amp; Reproductive Health Laboratory</h3><p class="category-description">Supporting couples on their fertility journey</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">07</span><details><summary>View investigations offered</summary><p>At Imani Laboratory Services, we offer reproductive health investigations aimed at helping individuals and couples understand their fertility status. Our fertility investigations support the evaluation of male and female reproductive health.</p><p>We utilize Computer-Assisted Sperm Analysis (CASA) technology to assess key sperm parameters and support male fertility evaluation.</p><ul><li>Computer-Assisted Sperm Analysis (CASA)</li><li>Semen Analysis</li><li>Hormonal Investigations</li><li>Testosterone</li><li>FSH</li><li>LH</li><li>Prolactin</li><li>Thyroid Hormones</li><li>Other fertility-related investigations</li></ul><p>Our CASA service provides automated assessment of sperm parameters to support fertility evaluation. Results are interpreted in the context of clinical findings.</p></details></article></div>
+        </section>
+        <section class="service-category" id="molecular" aria-labelledby="molecular-title">
+          <div class="category-overview"><span class="category-letter">08 · Molecular</span><h3 id="molecular-title">Molecular Diagnostics Department</h3><p class="category-description">Advanced testing for genetic and infectious conditions</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">08</span><details><summary>View investigations offered</summary><p>Our Molecular Diagnostics services focus on investigations that detect genetic material from selected infectious agents and other targets, depending on test availability. Molecular methods can support diagnosis through sensitive and specific detection techniques.</p><ul><li>DNA Testing</li><li>Selected PCR-based investigations</li><li>Molecular testing for selected infectious diseases</li></ul></details></article></div>
+        </section>
+        <section class="service-category" id="cytology" aria-labelledby="cytology-title">
+          <div class="category-overview"><span class="category-letter">09 · Cervical Screening</span><h3 id="cytology-title">Cytology &amp; Cervical Screening</h3><p class="category-description">Promoting early detection and women's health</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">09</span><details><summary>View services offered</summary><p>We provide cervical screening services aimed at detecting cellular changes that may indicate risk of cervical cancer. Early screening and appropriate follow-up are important in the prevention and management of cervical disease.</p><ul><li>Pap Smear</li><li>Cervical Cytology</li><li>Other selected cytological investigations, where available</li></ul></details></article></div>
+        </section>
+        <section class="service-category" id="point-of-care" aria-labelledby="point-of-care-title">
+          <div class="category-overview"><span class="category-letter">10 · Rapid Testing</span><h3 id="point-of-care-title">Point-of-Care &amp; Rapid Testing</h3><p class="category-description">Convenient and timely diagnostic testing</p></div>
+          <div class="service-grid"><article class="service department-service"><span class="service-number">10</span><details><summary>View services offered</summary><p>We offer selected rapid diagnostic tests to support timely clinical decision-making, screening and patient management.</p><ul><li>Blood Glucose</li><li>Pregnancy Testing</li><li>Rapid HIV Testing</li><li>Selected infectious disease screening</li><li>Rapid hormonal and biomarker tests</li></ul></details></article></div>
+        </section>
+        <p class="no-results" hidden>No services match that search. Try another term.</p>
+      </div>
+    </section>
+
+    <section class="covid-section" id="covid-info">
+      <div class="wrap covid-grid">
+        <div class="covid-copy">
+          <p class="eyebrow">Health information</p>
+          <h2>Outbreak information, made easier to find.</h2>
+          <p>Our Coronavirus &amp; Outbreak Info Hub covers COVID-19 and other infectious-disease outbreaks. Ask about available testing and get directed to current public-health guidance. Testing availability may vary by branch.</p>
+        </div>
+        <a class="button" href="#locations">Ask your branch <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+
+    <section class="locations-section section-pad" id="locations">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Come see us</p>
+          <h2>Two branches. Here for your community.</h2>
+          <p>Choose the location that works for you. Contact your preferred branch to confirm opening hours, service availability, and directions before visiting.</p>
+        </div>
+        <div class="location-grid">
+          <article class="location">
+            <span class="location-tag"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 8.3c0 4.5-6 9-6 9s-6-4.5-6-9a6 6 0 1 1 12 0Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/></svg>Branch 01</span>
+            <h3>Ruai</h3>
+            <p>Ruai Town: Opposite Reina Primary School.</p>
+            <a class="text-link" href="https://www.google.com/maps?q=-1.271249,36.993306" target="_blank" rel="noopener noreferrer">Search Ruai on Maps <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4h9v9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 11v5H4V7h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="location">
+            <span class="location-tag"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 8.3c0 4.5-6 9-6 9s-6-4.5-6-9a6 6 0 1 1 12 0Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/></svg>Branch 02</span>
+            <h3>Joska</h3>
+            <p>Joska Town: Keore House, Ground Floor.</p>
+            <a class="text-link" href="https://maps.app.goo.gl/hJXy1ZAHqyG4FEQf7" target="_blank" rel="noopener noreferrer">Search Joska on Maps <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4h9v9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 11v5H4V7h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-section" id="privacy">
+      <div class="wrap privacy-row">
+        <h2>Privacy notice</h2>
+        <p>Imani Laboratories respects the privacy of patients and visitors. Personal and health information should be collected and used only for legitimate care and operational needs, kept appropriately secure, and shared only where authorized or required. For questions about how your information is handled, please speak with your branch team.</p>
+      </div>
+    </section>
+    <section class="visit-section section-pad" id="before-you-visit">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Plan your visit</p>
+          <h2>Key Things to Know Before You Visit</h2>
+        </div>
+        <div class="visit-grid">
+          <article class="visit-item"><h3>Check with your branch</h3><p>Confirm opening hours and that the service you need is available before setting out.</p></article>
+          <article class="visit-item"><h3>Ask about preparation</h3><p>Preparation can vary by test. Contact your branch for instructions before your visit.</p></article>
+          <article class="visit-item"><h3>Bring relevant information</h3><p>If available, bring your referral or test request and any previous results that may help our team.</p></article>
+        </div>
+        <p class="visit-call"><a class="text-link" href="tel:0705685242"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H5a2 2 0 0 0-2 2c0 6.6 5.4 12 12 12a2 2 0 0 0 2-2v-2l-4-.9-1.1 1.7a10.9 10.9 0 0 1-6.7-6.7L6.9 6 7 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Call 0705685242 before your visit</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="footer-brand" href="#home" aria-label="Back to home"><img src="assets/imani-logo-new.jpg" alt="Imani Laboratory Services home"></a>
+      <p>Care with clarity · Ruai and Joska</p>
+      <div class="footer-contact" id="contact" aria-label="Contact Imani Laboratories">
+        <a href="tel:0705685242">Contact us<svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true" style="vertical-align:-2px;margin-left:5px"><path d="M7 3H5a2 2 0 0 0-2 2c0 6.6 5.4 12 12 12a2 2 0 0 0 2-2v-2l-4-.9-1.1 1.7a10.9 10.9 0 0 1-6.7-6.7L6.9 6 7 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+        <a href="https://www.tiktok.com/@imanilaboratoryservices?_r=1&amp;_t=ZS-9B7SauGN3JP" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.facebook.com/share/1DvFX4kXFZ/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+      <div class="footer-links"><a href="#services">Services</a><a href="#locations">Locations</a><a href="#privacy">Privacy</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.querySelector('.service-search');
+    const serviceCategories = [...document.querySelectorAll('.service-category')];
+    const specialServices = [...document.querySelectorAll('.special-service')];
+    const serviceCount = document.querySelector('.service-count');
+    const noResults = document.querySelector('.no-results');
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      let visibleDepartments = 0;
+      let visibleHighlights = 0;
+
+      serviceCategories.forEach((category) => {
+        const categoryMatches = category.querySelector('.category-overview').textContent.toLocaleLowerCase().includes(query);
+        let categoryCount = 0;
+
+        category.querySelectorAll('.service').forEach((card) => {
+          const matches = categoryMatches || card.textContent.toLocaleLowerCase().includes(query);
+          card.hidden = !matches;
+          const details = card.querySelector('details');
+          if (details) details.open = Boolean(query) && matches;
+          if (matches) categoryCount += 1;
+        });
+
+        category.hidden = categoryCount === 0;
+        visibleDepartments += categoryCount;
+      });
+
+      specialServices.forEach((service) => {
+        const matches = service.textContent.toLocaleLowerCase().includes(query);
+        service.hidden = !matches;
+        if (matches) visibleHighlights += 1;
+      });
+
+      serviceCount.textContent = `${visibleDepartments} ${visibleDepartments === 1 ? 'department' : 'departments'} · ${visibleHighlights} ${visibleHighlights === 1 ? 'highlight' : 'highlights'}`;
+      noResults.hidden = visibleDepartments + visibleHighlights > 0;
+    });
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+      navigation.classList.toggle('is-open', !isOpen);
+    });
+
+    navigation.addEventListener('click', (event) => {
+      if (event.target instanceof HTMLAnchorElement) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        navigation.classList.remove('is-open');
+      }
+    });
+  </script>
+</body>
+</html>
